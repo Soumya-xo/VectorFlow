@@ -1,0 +1,15 @@
+{
+  "name": "vectorflow-js",
+  "version": "1.0.0",
+  "description": "VectorFlow with a JavaScript/Node.js backend instead of C++.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["vector-database", "hnsw", "rag", "ollama", "javascript"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

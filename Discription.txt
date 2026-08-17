@@ -1,0 +1,411 @@
+
+
+## 1. HNSW (Hierarchical Navigable Small World)
+
+HNSW ek **advanced vector search algorithm** hai.
+
+### Simple Example
+
+Maan lo 10 lakh vectors hain.
+
+Agar tumhe sabse similar vector dhundhna hai to ek-ek karke compare karna bahut slow hoga.
+
+HNSW vectors ka ek graph banata hai jisme similar vectors connected hote hain.
+
+```text
+A ── B ── C
+│    │
+D ── E
+```
+
+Search karte waqt graph me jump karke nearest vector tak pahunchta hai.
+
+### Pros
+
+✅ Bahut fast
+
+✅ Large datasets ke liye best
+
+✅ Production systems me use hota hai
+
+### Companies
+
+* OpenAI
+* Meta
+* Pinecone
+
+sab similar concepts use karte hain.
+
+---
+
+## 2. KD-Tree (K-Dimensional Tree)
+
+Vector data ko tree structure me store karta hai.
+
+### Example
+
+2D points:
+
+```text
+(2,3)
+(5,4)
+(9,6)
+(4,7)
+```
+
+KD Tree:
+
+```text
+      (5,4)
+      /   \
+  (2,3)  (9,6)
+           /
+       (4,7)
+```
+
+Nearest point search fast ho jata hai.
+
+### Pros
+
+✅ Easy
+
+✅ Small datasets ke liye achha
+
+### Cons
+
+❌ High dimensions (768D embeddings) me performance gir jati hai.
+
+---
+
+## 3. Brute Force Search
+
+Sabse simple method.
+
+### Example
+
+Query vector:
+
+```text
+Q
+```
+
+Compare with:
+
+```text
+V1
+V2
+V3
+V4
+...
+```
+
+Har vector ke saath similarity calculate karo.
+
+### Pros
+
+✅ 100% accurate
+
+### Cons
+
+❌ Bahut slow
+
+Time Complexity:
+
+```text
+O(n)
+```
+
+Agar 1 million vectors hain to 1 million comparisons.
+
+---
+
+## 4. Ollama
+
+Ollama ek tool hai jo LLMs ko local machine pe chalata hai.
+
+### Tumhare project me
+
+```text
+User Query
+     ↓
+Ollama
+     ↓
+Llama 3.2
+     ↓
+Answer
+```
+
+### Benefits
+
+✅ Internet nahi chahiye
+
+✅ Data local rehta hai
+
+✅ Free
+
+Tum VectorFlow me use kar rahe ho:
+
+* Ollama
+* Llama 3.2
+* nomic-embed-text
+
+---
+
+## 5. PCA (Principal Component Analysis)
+
+Sabse interesting concept.
+
+Embedding vectors usually:
+
+```text
+768 dimensions
+```
+
+ya
+
+```text
+1024 dimensions
+```
+
+hote hain.
+
+Human 768 dimensions visualize nahi kar sakta.
+
+PCA dimensions reduce karta hai:
+
+```text
+768D
+ ↓
+2D
+```
+
+ya
+
+```text
+768D
+ ↓
+3D
+```
+
+### Example
+
+Original vector:
+
+```text
+[0.23, 0.78, 0.11, .... 768 values]
+```
+
+PCA ke baad:
+
+```text
+(2.4, 1.2)
+```
+
+Ab graph pe plot kar sakte ho.
+
+### VectorFlow me
+
+```text
+Embeddings
+     ↓
+PCA
+     ↓
+2D Scatter Plot
+     ↓
+Vector Visualization
+```
+
+---
+
+Agar tumne VectorFlow me vector similarity search use kiya hai, to most likely ye distance metrics use hue honge:
+
+---
+
+# 1. Euclidean Distance (L2 Distance)
+
+Sabse common distance metric.
+
+Do points ke beech ki **straight-line distance**.
+
+Formula:
+
+d=\sqrt{\sum_{i=1}^{n}(x_i-y_i)^2}
+
+### Example
+
+```text
+A = (1,2)
+B = (4,6)
+```
+
+Distance:
+
+```text
+√[(4−1)² + (6−2)²]
+= √(9+16)
+= 5
+```
+
+### Use Case
+
+* KD-Tree
+* PCA Visualization
+* Geometric nearest-neighbor search
+
+### Pros
+
+✅ Easy to understand
+
+✅ Works well in low dimensions
+
+### Cons
+
+❌ High-dimensional embeddings me accuracy kam ho sakti hai
+
+---
+
+# 2. Cosine Similarity
+
+AI embeddings me sabse popular metric.
+
+Ye distance nahi, **angle similarity** measure karta hai.
+
+Formula:
+
+\cos(\theta)=\frac{A\cdot B}{|A||B|}
+
+### Example
+
+```text
+Vector A → "cat"
+Vector B → "kitten"
+```
+
+Direction similar hogi.
+
+Cosine similarity:
+
+```text
+0.95
+```
+
+Very similar.
+
+### Range
+
+```text
+1   = identical
+0   = unrelated
+-1  = opposite
+```
+
+### Why used in RAG?
+
+Embeddings ka magnitude important nahi hota.
+
+Meaning important hota hai.
+
+Isliye:
+
+```text
+OpenAI embeddings
+Sentence Transformers
+Vector DBs
+```
+
+mostly cosine similarity use karte hain.
+
+### Pros
+
+✅ Best for semantic search
+
+✅ Text embeddings ke liye ideal
+
+---
+
+# 3. Manhattan Distance (L1 Distance)
+
+City-block distance.
+
+Formula:
+
+d=\sum_{i=1}^{n}|x_i-y_i|
+
+Example:
+
+```text
+A=(1,2)
+B=(4,6)
+
+|4−1| + |6−2|
+= 3 + 4
+= 7
+```
+
+### Visualization
+
+Euclidean:
+
+```text
+Straight line
+```
+
+Manhattan:
+
+```text
+Roads only
+```
+
+```text
+→ → →
+↑ ↑ ↑ ↑
+```
+
+### Pros
+
+✅ Less sensitive to outliers
+
+---
+
+### Vector kya hota hai?
+
+AI me vector ek **list of numbers** hoti hai jo kisi text, image ya object ka mathematical representation hoti hai.
+
+Example:
+
+```text
+"Cat"
+↓
+[0.21, -0.45, 0.78, 0.12]
+```
+
+Ye vector "cat" ka meaning represent karta hai.
+
+---
+
+### Dimension (Dim) kya hota hai?
+
+Vector me jitne numbers hote hain, utni dimensions hoti hain.
+
+Example:
+
+```text
+[1, 2]
+```
+
+➡️ 2 Dimensions (2D)
+
+```text
+[1, 2, 3]
+```
+
+➡️ 3 Dimensions (3D)
+
+```text
+[0.12, -0.45, 0.89, ..., 768 values]
+```
+
+➡️ 768 Dimensions
+
+---
+
